@@ -1,0 +1,30 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Receipt {
+  id            String    @id @default(uuid())
+  merchant_name String?
+  purchase_date DateTime?
+  total_amount  Decimal?
+
+  items ReceiptItem[]
+}
+
+model ReceiptItem {
+  id         String  @id @default(uuid())
+  receipt_id String
+  receipt    Receipt @relation(fields: [receipt_id], references: [id], onDelete: Cascade)
+
+  item_name String?
+  price     Decimal?
+}
