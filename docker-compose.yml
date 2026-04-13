@@ -4,17 +4,30 @@ services:
     ports:
       - "8001:8001"
     environment:
-      - DATABASE_URL=postgresql://postgres:9k4JGAsZRFvQ1JMm@db.xufqfarnuvnijidopblr.supabase.co:5432/postgres?pgbouncer=true
-      - OLLAMA_BASE_URL="http://localhost:11434/v1"
+      - DATABASE_URL=postgresql://postgres:admin@db:5432/receipts
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - NODE_ENV=production
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     depends_on:
       - db
+      - ollama
   db:
     image: postgres:15-alpine
     environment:
-      - POSTGRES_PASSWORD=9k4JGAsZRFvQ1JMm
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=receipts
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
 volumes:
   postgres_data:
+  ollama_data:

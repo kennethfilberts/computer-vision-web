@@ -23,7 +23,9 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json({ success: true, extractedData });
-  } catch (error) {
+  } catch (error: any) {
+    console.error("🔥 FATAL UPLOAD ERROR:", error.message || error);
+    
     return NextResponse.json(
       { error: "Failed to process receipt" },
       { status: 500 },

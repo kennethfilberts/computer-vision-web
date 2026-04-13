@@ -164,7 +164,7 @@ export default function Home() {
           <CardHeader className="border-b rounded-t-2xl">
             <CardTitle className="flex items-center gap-2">
               <MessageSquare className="w-5 h-5 text-blue-600" />
-              Financial AI Assistant
+              AI Assistant
             </CardTitle>
             <CardDescription>
               Ask about your past food expenses.

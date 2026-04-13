@@ -1,5 +1,8 @@
-import ollama from "ollama";
+import { Ollama } from "ollama";
 
+const ollama = new Ollama({ 
+  host: process.env.OLLAMA_BASE_URL 
+});
 const MODEL_NAME = "kimi-k2.5:cloud";
 
 function extractJsonFromText(text: string): any {
