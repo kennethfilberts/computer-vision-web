@@ -13,9 +13,9 @@ RUN npm run build
 
 FROM node:22-bookworm-slim AS runner
 WORKDIR /app
-COPY --from=builder ./app/public ./public
-COPY --from=builder ./app/.next/standalone ./
-COPY --from=builder ./app/.next/static ./static
+COPY --from=builder /app/public ./public
+COPY --from=builder /app/.next/standalone ./
+COPY --from=builder /app/.next/static ./.next/static
 
 EXPOSE 8001
 ENV PORT 8001
